@@ -50,7 +50,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 input,select{font:inherit;color:inherit}
 
 /* ---------- top bar ---------- */
-.top{background:var(--ink);color:#fff;padding:14px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;flex:0 0 auto}
+header.top{background:var(--ink);color:#fff;padding:14px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;flex:0 0 auto}
 .brand{display:flex;flex-direction:column;gap:2px;margin-right:auto;min-width:0}
 #title{background:transparent;border:0;outline:0;color:#fff;font-size:19px;font-weight:600;letter-spacing:-.01em;padding:2px 6px;margin-left:-6px;border-radius:6px;width:100%;max-width:420px}
 #title:hover{background:rgba(255,255,255,.08)}
@@ -100,6 +100,9 @@ input,select{font:inherit;color:inherit}
 .fopt input{margin:0}
 .fclear{margin-left:2px;background:none;border:0;color:var(--ink-soft);text-decoration:underline;font-size:12px;padding:4px 2px}
 .fclear:hover{color:var(--ink)}
+.fsearch{border:1px solid var(--line-strong);border-radius:20px;padding:6px 12px;font-size:12.5px;background:var(--surface);color:var(--ink);width:190px;max-width:100%}
+.fsearch:focus{outline:2px solid var(--ink);outline-offset:-1px;border-color:var(--ink)}
+.fsearch.on{border-color:var(--ink);font-weight:600}
 
 /* ---------- board ---------- */
 .wrap{padding:14px 20px;flex:1 1 auto;min-height:0;display:flex}
@@ -137,6 +140,15 @@ input,select{font:inherit;color:inherit}
 .badges{display:flex;flex-wrap:wrap;gap:5px}
 .badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-soft);background:#EEF1F7;border-radius:20px;padding:2px 8px 2px 6px;white-space:nowrap}
 .badge i{width:7px;height:7px;border-radius:50%;background:var(--bc);display:block;flex:0 0 auto}
+/* prioritas: badge garis tepi + bendera & panah (beda bentuk dari effort) */
+.badge.prio{background:var(--surface);border:1.5px solid var(--bc);color:var(--ink);font-weight:600;padding:1px 8px 1px 6px}
+.badge.prio .pf{color:var(--bc);font-weight:700;letter-spacing:-.04em}
+/* effort: meter batang */
+.meter{display:inline-flex;gap:1.5px;align-items:flex-end;flex:0 0 auto}
+.meter b{display:block;width:3px;border-radius:1px;background:#CDD4E2}
+.meter b:nth-child(1){height:5px}.meter b:nth-child(2){height:7px}.meter b:nth-child(3){height:9px}.meter b:nth-child(4){height:11px}.meter b:nth-child(5){height:13px}
+.meter b.on{background:var(--bc)}
+.fopt .pf{width:14px;text-align:center;font-weight:700;flex:0 0 auto}
 .name .tools{display:flex;gap:4px;margin-top:2px}
 .tool{border:1px solid var(--line-strong);background:var(--surface);border-radius:6px;width:24px;height:22px;line-height:1;font-size:13px;color:var(--ink-soft);display:inline-flex;align-items:center;justify-content:center;padding:0}
 .tool:hover{background:#EEF1F7;color:var(--ink)}
@@ -203,6 +215,35 @@ input,select{font:inherit;color:inherit}
 .b2.dark:hover{background:#22335A}
 .b2.del{color:var(--danger);border-color:#F0C9C4}
 .b2.del:hover{background:#FCEFED}
+.b2.danger{background:var(--danger);color:#fff;border-color:var(--danger);font-weight:600}
+.b2.danger:hover{background:#A93226}
+.lbl-hint{color:var(--muted);font-weight:400}
+/* penanda sudah go-live */
+.badge.live{background:#16A34A;color:#fff;font-weight:600;padding:2px 8px}
+.row.item.is-live .name{box-shadow:inset 3px 0 0 #16A34A}
+.row.item.is-live .bar:not(.ms){opacity:.5}
+.live-box{background:#F2F4F9;border-radius:10px;padding:10px 12px}
+.live-box.on{background:#E9F7EE}
+.live-box .chk{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink);font-weight:600;margin:0;cursor:pointer}
+.live-box .chk input{width:16px;height:16px;margin:0;accent-color:#16A34A}
+.live-box .ld{display:none;margin-top:9px}
+.live-box.on .ld{display:block}
+.live-box .ld input{max-width:200px}
+/* peringatan project/fitur mirip */
+.dupe{margin-top:8px;background:#FFF6E0;border:1px solid #F2DDAE;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#8A5A0E}
+.dupe[hidden]{display:none}
+.dupe .dh{font-weight:600;margin-bottom:6px}
+.dupe-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #F2DDAE}
+.dupe-row:first-of-type{border-top:0}
+.dupe-row .dn{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.dupe-row .dn b{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.dupe-row .dm{display:flex;flex-wrap:wrap;gap:5px;align-items:center;color:var(--ink-soft);font-size:11.5px}
+.dupe-row .b2{padding:6px 11px;font-size:12.5px;flex:0 0 auto}
+.to-backlog{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;background:#F2F4F9;border-radius:10px;padding:9px 10px 9px 13px;font-size:12.5px;color:var(--ink-soft)}
+.to-backlog .b2{padding:7px 12px;font-size:13px}
+.mg-order{display:flex;flex-direction:column;gap:2px;flex:0 0 auto}
+.mg-order .tool{height:15px;font-size:9px}
+.mg-order .tool:disabled{opacity:.35;cursor:default}
 .linklike{background:none;border:0;color:var(--ink-soft);text-decoration:underline;font-size:12px;padding:0}
 .linklike:hover{color:var(--ink)}
 textarea#csv{width:100%;height:180px;border:1px solid var(--line-strong);border-radius:8px;padding:10px;font-family:ui-monospace,Menlo,monospace;font-size:12px}
@@ -218,7 +259,7 @@ textarea#csv{width:100%;height:180px;border:1px solid var(--line-strong);border-
 @media(max-width:640px){
   :root{--namew:168px;--colmin:64px}
   .wrap{padding:10px 12px}
-  .top{padding:12px 14px;gap:10px}
+  header.top{padding:12px 14px;gap:10px}
   .legend{padding:9px 14px;gap:10px}
   .legend .hint{display:none}
   .filterbar{padding:9px 14px}
@@ -228,7 +269,7 @@ textarea#csv{width:100%;height:180px;border:1px solid var(--line-strong);border-
   .top .acts,.range,.legend .hint,.filterbar,.name .tools,.grip{display:none!important}
   html,body{height:auto;overflow:visible;display:block}
   body{background:#fff}
-  .top{background:#fff;color:var(--ink);border-bottom:2px solid var(--ink)}
+  header.top{background:#fff;color:var(--ink);border-bottom:2px solid var(--ink)}
   #title{color:var(--ink)}
   .wrap{display:block;overflow:visible;padding:0}
   .board{overflow:visible;border-color:var(--line-strong);height:auto;max-height:none}
@@ -321,7 +362,25 @@ textarea#csv{width:100%;height:180px;border:1px solid var(--line-strong);border-
     <h3 id="it-title">Tambah project/fitur</h3>
     <div class="f">
       <label for="it-name">Nama project/fitur</label>
-      <input type="text" id="it-name" placeholder="Misal: Redesain dashboard laporan">
+      <input type="text" id="it-name" placeholder="Misal: Redesain dashboard laporan" autocomplete="off">
+      <div class="dupe" id="it-dupe" hidden aria-live="polite"></div>
+    </div>
+    <div class="f">
+      <div class="f-head"><label for="it-status">Status</label><button type="button" class="linklike" data-act="mg-status">Kelola status</button></div>
+      <select id="it-status"></select>
+    </div>
+    <div class="f live-box" id="it-live-box">
+      <label class="chk"><input type="checkbox" id="it-live"> Sudah resmi Go-live / rilis</label>
+      <div class="ld">
+        <label for="it-live-date">Tanggal Go-live sebenarnya</label>
+        <input type="date" id="it-live-date">
+        <p class="note" id="it-live-note"></p>
+      </div>
+    </div>
+    <div class="f">
+      <div class="f-head"><label for="it-priority">⚑ Prioritas <span class="lbl-hint">(seberapa mendesak)</span></label><button type="button" class="linklike" data-act="mg-priority">Kelola prioritas</button></div>
+      <select id="it-priority"></select>
+      <p class="note">Dipakai untuk mengurutkan project/fitur yang minggu assessment-nya sama.</p>
     </div>
     <div class="f">
       <div class="f-head"><label for="it-pic">User / Requestor</label><button type="button" class="linklike" data-act="mg-requestor">Kelola requestor</button></div>
@@ -335,21 +394,25 @@ textarea#csv{width:100%;height:180px;border:1px solid var(--line-strong);border-
       <div class="f-head"><label for="it-cat">Kategori</label><button type="button" class="linklike" data-act="mg-category">Kelola kategori</button></div>
       <select id="it-cat"></select>
     </div>
-    <div class="f">
-      <div class="f-head"><label for="it-status">Status</label><button type="button" class="linklike" data-act="mg-status">Kelola status</button></div>
-      <select id="it-status"></select>
-    </div>
-    <div class="f">
-      <div class="f-head"><label for="it-effort">Effort</label><button type="button" class="linklike" data-act="mg-effort">Kelola effort</button></div>
-      <select id="it-effort"></select>
-    </div>
-    <div class="f">
-      <div class="f-head"><label for="it-impact">Impact</label><button type="button" class="linklike" data-act="mg-impact">Kelola impact</button></div>
-      <select id="it-impact"></select>
+    <div class="two">
+      <div class="f">
+        <div class="f-head"><label for="it-effort">Effort <span class="lbl-hint">(besar pekerjaan)</span></label></div>
+        <select id="it-effort"></select>
+        <button type="button" class="linklike" data-act="mg-effort" style="margin-top:5px">Kelola effort</button>
+      </div>
+      <div class="f">
+        <div class="f-head"><label for="it-impact">Impact</label></div>
+        <select id="it-impact"></select>
+        <button type="button" class="linklike" data-act="mg-impact" style="margin-top:5px">Kelola impact</button>
+      </div>
     </div>
     <div class="f">
       <label for="it-notes">Catatan <span style="color:var(--muted);font-weight:400">(opsional)</span></label>
       <textarea id="it-notes" rows="3" placeholder="Konteks, keputusan, atau hal penting lain..." style="width:100%;border:1px solid var(--line-strong);border-radius:8px;padding:9px 10px;background:var(--surface);color:var(--ink);resize:vertical;font-family:inherit"></textarea>
+    </div>
+    <div class="to-backlog" id="it-backlog-wrap">
+      <span id="it-backlog-info"></span>
+      <button type="button" class="b2" id="it-backlog">Pindahkan ke Backlog</button>
     </div>
     <div class="sheet-acts">
       <button class="b2 del" id="it-del">Hapus</button>
@@ -363,9 +426,22 @@ textarea#csv{width:100%;height:180px;border:1px solid var(--line-strong);border-
 <div class="overlay top" id="ov-manage">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mg-title">
     <h3 id="mg-title">Kelola status</h3>
+    <p class="sub" id="mg-sub" style="display:none"></p>
     <div id="mg-list"></div>
     <button type="button" class="mg-add" id="mg-add">+ Tambah</button>
     <div class="sheet-acts"><button class="b2 dark grow" id="mg-close">Selesai</button></div>
+  </div>
+</div>
+
+<!-- modal konfirmasi pindah ke backlog -->
+<div class="overlay top" id="ov-confirm">
+  <div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="cf-title" aria-describedby="cf-sub">
+    <h3 id="cf-title">Pindahkan ke Backlog?</h3>
+    <p class="sub" id="cf-sub"></p>
+    <div class="sheet-acts">
+      <button class="b2 grow" id="cf-cancel">Batal</button>
+      <button class="b2 danger" id="cf-ok">Pindahkan ke Backlog</button>
+    </div>
   </div>
 </div>
 
@@ -417,7 +493,7 @@ textarea#csv{width:100%;height:180px;border:1px solid var(--line-strong);border-
 <div class="overlay" id="ov-year">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="yr-title">
     <h3 id="yr-title">Roadmap tahun baru</h3>
-    <p class="sub">Masukkan tahun yang sudah ada untuk berpindah ke sana, atau tahun baru untuk membuat roadmap kosong.</p>
+    <p class="sub">Masukkan tahun yang sudah ada untuk berpindah ke sana, atau tahun baru untuk membuat roadmap kosong. Backlog dan daftar dropdown (status, prioritas, squad, dll.) dipakai bersama oleh semua tahun.</p>
     <div class="f">
       <label for="yr-num">Tahun</label>
       <input type="number" id="yr-num" min="2000" max="2100">
@@ -466,6 +542,9 @@ try{
    service cloud.firestore {
      match /databases/{database}/documents {
        match /roadmap_kv/{docId} {
+         allow read, write: if true;
+       }
+       match /roadmap_locks/{docId} {
          allow read, write: if true;
        }
      }
@@ -598,6 +677,12 @@ function defaultEfforts(){ return [
   {id:"medium",label:"Medium",color:"#D9A02F"},
   {id:"high",label:"High",color:"#C0392B"}
 ]; }
+/* urutan = peringkat: paling atas = prioritas tertinggi. id tetap agar data lama terisi konsisten */
+function defaultPriorities(){ return [
+  {id:"p-high",label:"High",color:"#C2410C"},
+  {id:"p-medium",label:"Medium",color:"#7C4FD6"},
+  {id:"p-low",label:"Low",color:"#64748B"}
+]; }
 function defaultImpacts(){ return [
   {id:"efisiensi",label:"Efisiensi",color:"#0E9C8A"},
   {id:"revenue",label:"Revenue",color:"#B45309"}
@@ -611,7 +696,7 @@ function blankRoadmap(year){
     sprintDur:{}, numberAnchor:{pos:0, number:1},
     start:0, count:6,
     statuses:defaultStatuses(), squads:defaultSquads(), categories:defaultCategories(), requestors:defaultRequestors(),
-    efforts:defaultEfforts(), impacts:defaultImpacts(),
+    efforts:defaultEfforts(), impacts:defaultImpacts(), priorities:defaultPriorities(),
     items:[]
   };
 }
@@ -625,7 +710,7 @@ function sample(){
     sprintDur:{}, numberAnchor:{pos:0, number:1},
     start:s0, count:6,
     statuses:defaultStatuses(), squads:defaultSquads(), categories:defaultCategories(), requestors:defaultRequestors(),
-    efforts:defaultEfforts(), impacts:defaultImpacts(),
+    efforts:defaultEfforts(), impacts:defaultImpacts(), priorities:defaultPriorities(),
     items:[
       {id:uid(), name:"Redesain SimQ Report", pic:"casemix", squad:"ai", status:"inprogress", category:"initiative", effort:"medium", impact:"efisiensi", phases:[
         {id:uid(),type:"assessment",s:t(s0,0),e:t(s0,0)},
@@ -650,7 +735,8 @@ function sample(){
 }
 
 let state = sample();
-let filters = { status:new Set(), squad:new Set(), category:new Set(), pic:new Set(), effort:new Set(), impact:new Set() };
+function emptyFilters(){ return { live:new Set(), status:new Set(), priority:new Set(), squad:new Set(), category:new Set(), pic:new Set(), effort:new Set(), impact:new Set() }; }
+let filters = emptyFilters();
 let currentYear = null;
 let yearIndex = [];
 let myName = safeLS.get("roadmap:myName") || "";
@@ -678,35 +764,132 @@ async function kvSet(key, value){
 function normalizeState(d){
   d.statuses=d.statuses||[]; d.squads=d.squads||[]; d.categories=d.categories||[]; d.requestors=d.requestors||[];
   d.efforts=d.efforts||[]; d.impacts=d.impacts||[];
+  if(!Array.isArray(d.priorities)) d.priorities = defaultPriorities(); // roadmap lama: isi default sekali
   d.sprintDur=d.sprintDur||{}; d.numberAnchor=d.numberAnchor||{pos:0,number:1};
   d.items = Array.isArray(d.items) ? d.items : [];
   d.activityLog = Array.isArray(d.activityLog) ? d.activityLog : [];
   return d;
 }
+/* ---------- data bersama lintas tahun: Backlog + daftar dropdown ----------
+   Di memori, `state` tetap satu objek gabungan (tahun aktif + data bersama),
+   sehingga seluruh logika lama tidak berubah. Saat disimpan, dipecah jadi:
+     roadmap:year:<tahun>  → judul, sprint, fase, project yang punya fase, riwayat
+     roadmap:shared        → Backlog (project tanpa fase) + semua daftar dropdown  */
+const SHARED_KEY = "roadmap:shared";
+const LIST_KINDS = ["statuses","priorities","squads","categories","requestors","efforts","impacts"];
+const LIST_FIELD = {statuses:"status", priorities:"priority", squads:"squad", categories:"category", requestors:"pic", efforts:"effort", impacts:"impact"};
+function splitState(st){
+  const year = {}, shared = {schema:1};
+  Object.keys(st).forEach(k=>{ if(!LIST_KINDS.includes(k)) year[k]=st[k]; });
+  const items = Array.isArray(st.items) ? st.items : [];
+  year.items = items.filter(it=>it.phases && it.phases.length>0);
+  shared.backlog = items.filter(it=>!it.phases || it.phases.length===0);
+  LIST_KINDS.forEach(k=> shared[k] = st[k] || []);
+  return {year, shared};
+}
+function normalizeShared(sh){
+  sh = sh || {};
+  sh.backlog = Array.isArray(sh.backlog) ? sh.backlog : [];
+  LIST_KINDS.forEach(k=>{ if(!Array.isArray(sh[k])) sh[k] = []; });
+  return sh;
+}
+function mergeState(yearDoc, sharedDoc){
+  const d = Object.assign({}, yearDoc || {});
+  const sh = normalizeShared(sharedDoc);
+  LIST_KINDS.forEach(k=> d[k] = sh[k]);
+  // gabungkan project tahun ini + Backlog bersama (tanpa duplikat id; yang punya fase menang)
+  const byId = new Map();
+  const add = it=>{
+    if(!it || !it.id) return;
+    it.phases = Array.isArray(it.phases) ? it.phases : [];
+    const prev = byId.get(it.id);
+    if(!prev || (it.phases.length && !prev.phases.length)) byId.set(it.id, it);
+  };
+  (Array.isArray(d.items) ? d.items : []).forEach(add);
+  sh.backlog.forEach(add);
+  d.items = [...byId.values()];
+  return normalizeState(d);
+}
+const currentShared = ()=> splitState(state).shared;
+const currentYearDoc = ()=> splitState(state).year;
+
+/* migrasi sekali: backlog & dropdown dari semua tahun → roadmap:shared */
+async function migrateToShared(){
+  const years = [];
+  for(const y of [...yearIndex].sort((a,b)=>a-b)){
+    const v = await kvGet(yearKey(y));
+    let d=null; if(v){ try{ d=JSON.parse(v); }catch(err){} }
+    if(d) years.push({y, d});
+  }
+  const shared = normalizeShared({});
+  years.forEach(({d})=>{
+    const remap = {};
+    LIST_KINDS.forEach(kind=>{
+      remap[kind] = {};
+      (Array.isArray(d[kind]) ? d[kind] : (kind==="priorities" ? defaultPriorities() : [])).forEach(t=>{
+        const key = String(t.label||"").trim().toLowerCase();
+        const same = shared[kind].find(x=>String(x.label||"").trim().toLowerCase()===key);
+        if(same){ remap[kind][t.id] = same.id; return; }
+        const id = shared[kind].some(x=>x.id===t.id) ? uid() : t.id;
+        shared[kind].push(Object.assign({}, t, {id}));
+        remap[kind][t.id] = id;
+      });
+    });
+    const items = Array.isArray(d.items) ? d.items : [];
+    items.forEach(it=>{
+      LIST_KINDS.forEach(kind=>{ const f=LIST_FIELD[kind]; if(it[f] && remap[kind][it[f]]) it[f]=remap[kind][it[f]]; });
+      if(!Array.isArray(it.phases)) it.phases=[];
+      if(!it.phases.length && !shared.backlog.some(b=>b.id===it.id)) shared.backlog.push(it);
+    });
+    d.items = items.filter(it=>it.phases.length>0);
+    LIST_KINDS.forEach(k=>{ delete d[k]; });
+  });
+  await kvSet(SHARED_KEY, JSON.stringify(shared));          // tulis data bersama dulu
+  for(const {y,d} of years) await kvSet(yearKey(y), JSON.stringify(d));
+  return shared;
+}
+
 function logActivity(action, detail){
   state.activityLog = state.activityLog || [];
   state.activityLog.unshift({name: myName||"Tanpa nama", action, detail, at: Date.now()});
   if(state.activityLog.length>40) state.activityLog.length = 40;
 }
 let saveTimer=null;
+let lastSaved = {year:null, shared:null};
+async function writeSplit(){
+  const {year, shared} = splitState(state);
+  const ys = JSON.stringify(year), ss = JSON.stringify(shared);
+  const jobs = [];
+  if(ys!==lastSaved.year){ lastSaved.year = ys; jobs.push(kvSet(yearKey(currentYear), ys)); }
+  if(ss!==lastSaved.shared){ lastSaved.shared = ss; jobs.push(kvSet(SHARED_KEY, ss)); }
+  await Promise.all(jobs);
+}
 function save(){
   clearTimeout(saveTimer);
-  saveTimer=setTimeout(()=>{ kvSet(yearKey(currentYear), JSON.stringify(state)); },350);
+  saveTimer=setTimeout(writeSplit,350);
 }
 async function saveCurrentNow(){
   clearTimeout(saveTimer);
-  await kvSet(yearKey(currentYear), JSON.stringify(state));
+  await writeSplit();
 }
 async function persistIndex(){ await kvSet(IDX_KEY, JSON.stringify(yearIndex)); }
 async function persistActive(y){ await kvSet(ACTIVE_KEY, JSON.stringify(y)); }
 async function loadYear(y){
+  const shared = currentShared();
   const v = await kvGet(yearKey(y));
-  if(v){ try{ state = normalizeState(JSON.parse(v)); return; }catch(err){} }
-  state = blankRoadmap(y);
+  let yd = null;
+  if(v){ try{ yd = JSON.parse(v); }catch(err){} }
+  state = mergeState(yd || blankRoadmap(y), shared);
+  lastSaved.year = null; // paksa tulis ulang dokumen tahun ini pada simpan berikutnya
 }
 function isAnyModalOpen(){ return document.querySelectorAll(".overlay.on").length>0; }
+let pendingRemoteShared = null;
 function applyPendingRemoteIfAny(){
-  if(pendingRemoteState){ state = normalizeState(pendingRemoteState); pendingRemoteState=null; render(); }
+  if(!pendingRemoteState && !pendingRemoteShared) return;
+  const yd = pendingRemoteState || currentYearDoc();
+  const sh = pendingRemoteShared || currentShared();
+  pendingRemoteState = null; pendingRemoteShared = null;
+  state = mergeState(yd, sh); render();
 }
 function subscribeYear(y){
   if(unsubscribeYear){ unsubscribeYear(); unsubscribeYear=null; }
@@ -716,29 +899,50 @@ function subscribeYear(y){
     if(!snap.exists) return;
     const val = snap.data().value; if(!val) return;
     let parsed; try{ parsed = JSON.parse(val); }catch(err){ return; }
+    lastSaved.year = val;
     if(isAnyModalOpen()){ pendingRemoteState = parsed; return; }
-    state = normalizeState(parsed);
+    state = mergeState(parsed, currentShared());
     render();
   }, err=>console.warn("Sinkron realtime bermasalah:", err));
+}
+let unsubscribeShared = null;
+function subscribeShared(){
+  if(unsubscribeShared || !FIREBASE_READY) return;
+  unsubscribeShared = db.collection("roadmap_kv").doc(SHARED_KEY).onSnapshot(snap=>{
+    if(snap.metadata.hasPendingWrites) return;
+    if(!snap.exists) return;
+    const val = snap.data().value; if(!val) return;
+    let parsed; try{ parsed = JSON.parse(val); }catch(err){ return; }
+    lastSaved.shared = val;
+    if(isAnyModalOpen()){ pendingRemoteShared = parsed; return; }
+    state = mergeState(currentYearDoc(), parsed);
+    renderFilters(); render();
+  }, err=>console.warn("Sinkron realtime (data bersama) bermasalah:", err));
 }
 async function loadAll(){
   const idxVal = await kvGet(IDX_KEY);
   if(idxVal){ try{ const v=JSON.parse(idxVal); if(Array.isArray(v)) yearIndex=v; }catch(err){} }
 
   if(yearIndex.length){
+    let shared = null;
+    const sv = await kvGet(SHARED_KEY);
+    if(sv){ try{ shared = JSON.parse(sv); }catch(err){} }
+    if(!shared) shared = await migrateToShared();   // pertama kali setelah update ke v2.2
     let active=null;
     const a = await kvGet(ACTIVE_KEY);
     if(a){ try{ active=JSON.parse(a); }catch(err){} }
     currentYear = yearIndex.includes(active) ? active : yearIndex[yearIndex.length-1];
+    state = mergeState({items:[]}, shared);
     await loadYear(currentYear);
-    subscribeYear(currentYear);
+    lastSaved.shared = JSON.stringify(currentShared());
+    subscribeYear(currentYear); subscribeShared();
     return;
   }
   currentYear = new Date().getUTCFullYear();
-  state = sample();
+  { const smp = sample(); state = mergeState(smp, splitState(smp).shared); }
   yearIndex = [currentYear];
   await persistIndex(); await saveCurrentNow(); await persistActive(currentYear);
-  subscribeYear(currentYear);
+  subscribeYear(currentYear); subscribeShared();
 }
 function buildYearSelect(){
   const sel = document.getElementById("yearsel");
@@ -749,35 +953,153 @@ function buildYearSelect(){
 function esc(s){ return String(s||"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 const findTag = (kind,id) => id ? state[kind].find(t=>t.id===id) : null;
 function badge(kind,id){ const t=findTag(kind,id); if(!t) return ""; return `<span class="badge" style="--bc:${t.color}"><i></i>${esc(t.label)}</span>`; }
+/* prioritas: bendera + panah sesuai peringkat (paling atas = ↑↑, paling bawah = ↓) */
+function prioArrow(i,n){ if(n<=1) return ""; if(i===0) return "↑↑"; if(i===n-1) return "↓"; return "↑"; }
+function prioIcon(i,n){ return "⚑"+prioArrow(i,n); }
+function prioBadge(id){
+  const list=state.priorities||[]; const i=list.findIndex(t=>t.id===id); if(i<0) return "";
+  const t=list[i];
+  return `<span class="badge prio" style="--bc:${t.color}" title="Prioritas: ${esc(t.label)}"><span class="pf">${prioIcon(i,list.length)}</span>${esc(t.label)}</span>`;
+}
+/* effort: meter batang sesuai urutan (paling atas = paling ringan) */
+function meterHtml(i,n){
+  const bars=Math.min(Math.max(n,1),5);
+  const filled = n<=5 ? i+1 : Math.max(1,Math.round((i+1)/n*5));
+  let h=""; for(let k=0;k<bars;k++) h+=`<b class="${k<filled?'on':''}"></b>`;
+  return `<span class="meter">${h}</span>`;
+}
+function effortBadge(id){
+  const list=state.efforts||[]; const i=list.findIndex(t=>t.id===id); if(i<0) return "";
+  const t=list[i];
+  return `<span class="badge" style="--bc:${t.color}" title="Effort: ${esc(t.label)}">${meterHtml(i,list.length)}${esc(t.label)}</span>`;
+}
+function fmtDY(ms){ return fmtD(ms)+" "+new Date(ms).getUTCFullYear(); }
+function liveBadge(it){
+  return it.live ? `<span class="badge live" title="Resmi Go-live ${fmtDY(it.live)}">✓ Live ${fmtDY(it.live)}</span>` : "";
+}
+function allBadges(it){
+  return liveBadge(it) + badge("statuses",it.status) + prioBadge(it.priority) + badge("squads",it.squad) + badge("categories",it.category) +
+         badge("requestors",it.pic) + effortBadge(it.effort) + badge("impacts",it.impact);
+}
 const findItem = id => state.items.find(i=>i.id===id);
 const findPhase = (iid,pid)=>{ const it=findItem(iid); return it && it.phases.find(p=>p.id===pid); };
+
+/* ---------- pencocokan nama: cari project/fitur yang mirip ---------- */
+const STOPWORDS = new Set(["di","ke","dari","yang","dan","untuk","pada","dengan","atau","serta","agar","the","of","for","to","in","on","and","a"]);
+// kata kerja/umum yang tidak membedakan project (mis. "Penambahan jadwal dokter" = "Jadwal dokter")
+const GENERIC_WORDS = new Set(["penambahan","tambah","menambah","menambahkan","pembuatan","buat","membuat","perbaikan","perbaiki","memperbaiki",
+  "update","pembaruan","perubahan","ubah","mengubah","pengembangan","fitur","project","proyek","baru","new","improvement","enhancement",
+  "revisi","optimasi","implementasi","penerapan","integrasi"]);
+function normWords(name){
+  return String(name||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(Boolean)
+    .map(w=> (w.length>5 && w.endsWith("nya")) ? w.slice(0,-3) : w);
+}
+function keyTokens(name){ return [...new Set(normWords(name).filter(w=>!STOPWORDS.has(w) && !GENERIC_WORDS.has(w)))]; }
+function editDist1(a,b){ // true jika jarak edit ≤ 1 (antrian/antrean, dokter/doktor)
+  if(Math.abs(a.length-b.length)>1) return false;
+  let i=0,j=0,diff=0;
+  while(i<a.length && j<b.length){
+    if(a[i]===b[j]){ i++; j++; continue; }
+    if(++diff>1) return false;
+    if(a.length>b.length) i++; else if(b.length>a.length) j++; else { i++; j++; }
+  }
+  return diff + (a.length-i) + (b.length-j) <= 1;
+}
+function tokMatch(a,b){
+  if(a===b) return true;
+  const m=Math.min(a.length,b.length);
+  if(m>=4 && (a.startsWith(b)||b.startsWith(a))) return true;
+  return m>=5 && editDist1(a,b);
+}
+function nameSimilarity(n1,n2){
+  const A=keyTokens(n1), B=keyTokens(n2);
+  if(!A.length || !B.length){ // nama hanya berisi kata umum: bandingkan utuh
+    const a=normWords(n1).join(" "), b=normWords(n2).join(" ");
+    return a && a===b ? 1 : 0;
+  }
+  const used=new Set(); let m=0;
+  A.forEach(a=>{ const k=B.findIndex((b,idx)=>!used.has(idx) && tokMatch(a,b)); if(k>=0){ used.add(k); m++; } });
+  const dice = 2*m/(A.length+B.length);
+  const overlap = m/Math.min(A.length,B.length);
+  return Math.min(A.length,B.length)>=2 ? Math.max(dice, overlap*0.9) : dice;
+}
+const SIMILAR_MIN = 0.6, SIMILAR_STRONG = 0.85;
+function findSimilarItems(name, excludeId){
+  if(normWords(name).join("").length<3) return [];
+  return state.items.filter(it=>it.id!==excludeId)
+    .map(it=>({it, score:nameSimilarity(name,it.name)}))
+    .filter(r=>r.score>=SIMILAR_MIN)
+    .sort((a,b)=>b.score-a.score).slice(0,3);
+}
+function itemWhere(it){
+  if(!it.phases.length) return "Di Backlog";
+  const c = chunkOf(sortKey(it));
+  return "Di Roadmap, mulai Sprint "+sprintNumber(c.sprintPos);
+}
+function renderDupeHint(){
+  const box=document.getElementById("it-dupe");
+  const list=findSimilarItems(document.getElementById("it-name").value, itCtx);
+  if(!list.length){ box.hidden=true; box.innerHTML=""; return; }
+  const strong = list[0].score>=SIMILAR_STRONG;
+  box.innerHTML = `<div class="dh">${strong ? "Sepertinya project/fitur ini sudah ada" : "Ada project/fitur dengan nama mirip"}</div>` +
+    list.map(r=>`<div class="dupe-row">
+      <span class="dn"><b>${esc(r.it.name)}</b><span class="dm">${itemWhere(r.it)}${badge("statuses",r.it.status)}${prioBadge(r.it.priority)}</span></span>
+      <button type="button" class="b2" data-dupe-open="${r.it.id}">Buka</button>
+    </div>`).join("");
+  box.hidden=false;
+}
+let dupeTimer=null;
+document.getElementById("it-name").addEventListener("input", ()=>{ clearTimeout(dupeTimer); dupeTimer=setTimeout(renderDupeHint,150); });
+document.getElementById("it-dupe").addEventListener("click", e=>{
+  const b=e.target.closest("[data-dupe-open]"); if(!b) return;
+  const id=b.dataset.dupeOpen;
+  hide("ov-item");            // lepas kunci item yang sedang dibuka (jika ada)
+  openItem(id);               // buka project/fitur yang sudah ada
+});
+
+/* pencarian nama di filter bar: setiap kata yang diketik harus cocok (awalan/typo ringan) */
+let searchQuery = "";
+function passesSearch(it){
+  const q = normWords(searchQuery).filter(w=>!STOPWORDS.has(w));
+  if(!q.length) return true;
+  const words = normWords(it.name);
+  return q.every(w=> words.some(x=> x.startsWith(w) || (w.length>=5 && tokMatch(w,x))));
+}
 
 /* ---------- legenda ---------- */
 function renderLegend(){
   const el=document.getElementById("legend");
   el.innerHTML = ORDER.map(k=>{ const p=PHASES[k];
     return `<span class="lg"><span class="sw ${p.milestone?'dia':''}" style="background:${p.color}"></span>${p.label}</span>`;
-  }).join("") + `<span class="hint">Geser bar untuk menggeser minggu · tarik ujungnya untuk ubah durasi · klik judul sprint untuk rename/atur panjang · klik ✎ untuk atur status, squad &amp; kategori</span>`;
+  }).join("") + `<span class="hint">Geser bar untuk menggeser minggu · tarik ujungnya untuk ubah durasi · klik judul sprint untuk rename/atur panjang · klik ✎ untuk atur detail, prioritas, tanda Go-live, atau pindahkan ke Backlog</span>`;
 }
 
 /* ---------- filter bar ---------- */
-const FILTER_STATE_KEY = {status:"statuses", squad:"squads", category:"categories", pic:"requestors", effort:"efforts", impact:"impacts"};
-const FILTER_LABELS = {status:"Status", squad:"Squad", category:"Kategori", pic:"Requestor", effort:"Effort", impact:"Impact"};
-const FILTER_ORDER = ["status","squad","category","pic","effort","impact"];
+const LIVE_OPTS = [{id:"yes",label:"Sudah Go-live",color:"#16A34A"},{id:"no",label:"Belum Go-live",color:"#8892A6"}];
+const FILTER_STATE_KEY = {live:null, status:"statuses", priority:"priorities", squad:"squads", category:"categories", pic:"requestors", effort:"efforts", impact:"impacts"};
+const FILTER_LABELS = {live:"Rilis", status:"Status", priority:"⚑ Prioritas", squad:"Squad", category:"Kategori", pic:"Requestor", effort:"Effort", impact:"Impact"};
+const FILTER_ORDER = ["live","status","priority","squad","category","pic","effort","impact"];
+function filterOptIcon(kind,o,i,n){
+  if(kind==="priority") return `<span class="pf" style="color:${o.color}">${prioIcon(i,n)}</span>`;
+  if(kind==="effort") return `<span style="--bc:${o.color};display:inline-flex">${meterHtml(i,n)}</span>`;
+  return `<i style="background:${o.color}"></i>`;
+}
 function filterGroup(kind){
-  const opts = state[FILTER_STATE_KEY[kind]] || [];
+  const opts = kind==="live" ? LIVE_OPTS : (state[FILTER_STATE_KEY[kind]] || []);
   const activeSet = filters[kind];
   const active = activeSet.size>0;
-  const body = opts.length ? opts.map(o=>{
+  const body = opts.length ? opts.map((o,i)=>{
     const checked = activeSet.has(o.id) ? "checked" : "";
-    return `<label class="fopt"><input type="checkbox" data-fkind="${kind}" data-fkey="${esc(o.id)}" ${checked}><i style="background:${o.color}"></i>${esc(o.label)}</label>`;
+    return `<label class="fopt"><input type="checkbox" data-fkind="${kind}" data-fkey="${esc(o.id)}" ${checked}>${filterOptIcon(kind,o,i,opts.length)}${esc(o.label)}</label>`;
   }).join("") : `<p class="mg-empty">Belum ada data.</p>`;
   return `<details class="filt ${active?'active':''}" data-kind="${kind}"><summary>${FILTER_LABELS[kind]}${active?` (${activeSet.size})`:""}</summary><div class="fpanel">${body}</div></details>`;
 }
 function renderFilters(){
   const el = document.getElementById("filterbar");
-  const anyActive = Object.values(filters).some(s=>s.size>0);
+  const anyActive = Object.values(filters).some(s=>s.size>0) || !!searchQuery.trim();
   el.innerHTML = `<span class="flabel">Filter:</span>` +
+    `<input type="search" class="fsearch ${searchQuery.trim()?'on':''}" id="fsearch" placeholder="Cari nama project/fitur" value="${esc(searchQuery)}" aria-label="Cari nama project/fitur">` +
     FILTER_ORDER.map(filterGroup).join("") +
     `<button type="button" class="fclear" id="fclear" style="display:${anyActive?'':'none'}">Bersihkan filter</button>`;
 }
@@ -788,7 +1110,7 @@ function updateFilterChrome(kind){
     d.classList.toggle("active", active);
     d.querySelector("summary").textContent = FILTER_LABELS[kind] + (active?` (${activeSet.size})`:"");
   }
-  const anyActive = Object.values(filters).some(s=>s.size>0);
+  const anyActive = Object.values(filters).some(s=>s.size>0) || !!searchQuery.trim();
   const clearBtn = document.getElementById("fclear");
   if(clearBtn) clearBtn.style.display = anyActive ? "" : "none";
 }
@@ -801,12 +1123,20 @@ document.getElementById("filterbar").addEventListener("change", e=>{
 document.getElementById("filterbar").addEventListener("click", e=>{
   if(e.target.id==="fclear"){
     Object.values(filters).forEach(s=>s.clear());
+    searchQuery = "";
     document.querySelectorAll(".filt").forEach(d=>d.removeAttribute("open"));
     renderFilters(); render();
   }
 });
+document.getElementById("filterbar").addEventListener("input", e=>{
+  if(e.target.id!=="fsearch") return;
+  searchQuery = e.target.value;
+  e.target.classList.toggle("on", !!searchQuery.trim());
+  updateFilterChrome(null); render();
+});
 function passesFilters(it){
-  return (filters.status.size===0 || filters.status.has(it.status||"")) &&
+  return passesSearch(it) && (filters.live.size===0 || filters.live.has(it.live?"yes":"no")) && (filters.status.size===0 || filters.status.has(it.status||"")) &&
+         (filters.priority.size===0 || filters.priority.has(it.priority||"")) &&
          (filters.squad.size===0 || filters.squad.has(it.squad||"")) &&
          (filters.category.size===0 || filters.category.has(it.category||"")) &&
          (filters.pic.size===0 || filters.pic.has(it.pic||"")) &&
@@ -820,6 +1150,14 @@ function sortKey(it){
   if(asm.length) return Math.min(...asm);
   if(it.phases.length) return Math.min(...it.phases.map(p=>p.s));
   return Infinity;
+}
+
+/* prioritas: indeks di daftar Kelola prioritas (0 = tertinggi); tanpa prioritas = paling akhir */
+function prioRank(it){ const i=(state.priorities||[]).findIndex(t=>t.id===it.priority); return i<0 ? Infinity : i; }
+function cmpNum(a,b){ return a===b ? 0 : (a<b ? -1 : 1); }
+/* urutan roadmap: assessment terdekat → prioritas → nama */
+function compareItems(a,b){
+  return cmpNum(sortKey(a),sortKey(b)) || cmpNum(prioRank(a),prioRank(b)) || (a.name||"").localeCompare(b.name||"");
 }
 
 /* ---------- lane ---------- */
@@ -869,14 +1207,16 @@ function render(){
 function renderBacklogView(){
   const board = document.getElementById("board");
   const items = state.items.filter(it=>it.phases.length===0).filter(passesFilters)
-    .sort((a,b)=>a.name.localeCompare(b.name));
+    .sort((a,b)=>cmpNum(prioRank(a),prioRank(b)) || (a.name||"").localeCompare(b.name||""));
   document.getElementById("span-label").textContent = items.length+" project/fitur belum masuk roadmap";
   if(!items.length){
-    board.innerHTML = `<div class="empty"><h2>Backlog kosong</h2><p>Project/fitur baru tanpa fase akan otomatis muncul di sini sampai dijadwalkan ke roadmap.</p></div>`;
+    board.innerHTML = searchQuery.trim() || Object.values(filters).some(x=>x.size)
+      ? `<div class="empty"><h2>Tidak ada di Backlog yang cocok</h2><p>Coba ubah kata pencarian atau bersihkan filter.${searchQuery.trim()?' Mungkin ada di tab Roadmap.':''}</p></div>`
+      : `<div class="empty"><h2>Backlog kosong</h2><p>Project/fitur baru tanpa fase akan otomatis muncul di sini sampai dijadwalkan ke roadmap.</p></div>`;
     return;
   }
   board.innerHTML = `<div class="backlog-wrap">` + items.map(it=>{
-    const badges = badge("statuses",it.status) + badge("squads",it.squad) + badge("categories",it.category) + badge("requestors",it.pic) + badge("efforts",it.effort) + badge("impacts",it.impact);
+    const badges = allBadges(it);
     return `<div class="backlog-card">
       <span class="bn">${esc(it.name)}</span>
       ${badges ? `<span class="badges">${badges}</span>` : ""}
@@ -903,7 +1243,7 @@ function renderRoadmapView(){
   document.getElementById("cnt").value = state.count;
   buildStartSelect();
 
-  const visible = state.items.filter(it=>it.phases.length>0).filter(passesFilters).sort((a,b)=>sortKey(a)-sortKey(b));
+  const visible = state.items.filter(it=>it.phases.length>0).filter(passesFilters).sort(compareItems);
   const totalCount = state.items.filter(it=>it.phases.length>0).length;
   document.getElementById("span-label").textContent =
     fmtD(table[0].wStart)+" – "+fmtD(table[n-1].wEnd)+" · "+state.count+" sprint · "+n+" minggu · "+
@@ -944,7 +1284,7 @@ function renderRoadmapView(){
       ? `<div class="empty"><h2>Belum ada project/fitur di roadmap ini</h2><p>Mulai dengan satu project/fitur, lalu susun fasenya per minggu.</p><button class="btn-dark" data-act="add-item">Tambah project/fitur pertama</button></div>`
       : totalCount===0
       ? `<div class="empty"><h2>Semua project/fitur masih di Backlog</h2><p>Belum ada yang punya fase terjadwal. Buka tab Backlog untuk menambahkannya ke roadmap.</p></div>`
-      : `<div class="empty"><h2>Tidak ada yang cocok dengan filter</h2><p>Coba ubah atau bersihkan filter yang aktif.</p></div>`;
+      : `<div class="empty"><h2>Tidak ada yang cocok dengan filter</h2><p>Coba ubah kata pencarian atau bersihkan filter yang aktif.${searchQuery.trim()?' Mungkin ada di tab Backlog.':''}</p></div>`;
   } else {
     body = visible.map(it=>{
       const L = lanes(it.phases);
@@ -966,16 +1306,16 @@ function renderRoadmapView(){
         const meta = PHASES[p.type] || PHASES.assessment;
         const cls = ["bar", meta.milestone?"ms":"", clipL?"clip-l":"", clipR?"clip-r":""].join(" ");
         const grips = meta.milestone ? "" : `<span class="grip l" data-grip="l"></span><span class="grip r" data-grip="r"></span>`;
-        const inside = meta.milestone ? `<i></i><span>${meta.label}</span>` : `<span>${meta.label}</span>`;
+        const inside = meta.milestone ? `<i></i><span>${meta.label}${it.live?' ✓':''}</span>` : `<span>${meta.label}</span>`;
         const cs=chunkOf(p.s), ce=chunkOf(p.e);
         const tip = `${meta.label}: ${fmtD(cs.wStart)} – ${fmtD(ce.wEnd)} (Sprint ${sprintNumber(cs.sprintPos)}${cs.sprintPos!==ce.sprintPos?'–'+sprintNumber(ce.sprintPos):''})`;
         return `<button class="${cls}" data-act="phase" data-item="${it.id}" data-phase="${p.id}"
           style="grid-column:${ls+2} / span ${le-ls+1};grid-row:${(p._lane||0)+1};background:${meta.color}" title="${esc(tip)}">${grips}${inside}</button>`;
       }).join("");
 
-      const badges = badge("statuses",it.status) + badge("squads",it.squad) + badge("categories",it.category) + badge("requestors",it.pic) + badge("efforts",it.effort) + badge("impacts",it.impact);
+      const badges = allBadges(it);
 
-      return `<div class="row item" data-row="${it.id}" style="grid-auto-rows:minmax(var(--lane),auto)">
+      return `<div class="row item ${it.live?'is-live':''}" data-row="${it.id}" style="grid-auto-rows:minmax(var(--lane),auto)">
         <div class="name" style="grid-row:1 / span ${totalLanes}">
           <span class="n">${esc(it.name)}</span>
           ${badges ? `<span class="badges">${badges}</span>` : ""}
@@ -1084,14 +1424,19 @@ async function openItem(id){
   const it = id ? findItem(id) : null;
   document.getElementById("it-title").textContent = it ? "Ubah project/fitur" : "Tambah project/fitur";
   document.getElementById("it-name").value = it ? it.name : "";
+  renderDupeHint();
   document.getElementById("it-notes").value = it ? (it.notes||"") : "";
   fillTagSelect("it-pic","requestors", it?it.pic:"");
   fillTagSelect("it-squad","squads", it?it.squad:"");
   fillTagSelect("it-cat","categories", it?it.category:"");
   fillTagSelect("it-status","statuses", it?it.status:(state.statuses[0]?state.statuses[0].id:""));
+  fillTagSelect("it-priority","priorities", it?it.priority:"");
+  setLiveUI(it ? it.live : null);
   fillTagSelect("it-effort","efforts", it?it.effort:"");
   fillTagSelect("it-impact","impacts", it?it.impact:"");
   document.getElementById("it-del").style.display = it ? "" : "none";
+  document.getElementById("it-backlog-wrap").style.display = (it && it.phases.length) ? "" : "none";
+  if(it && it.phases.length) document.getElementById("it-backlog-info").textContent = it.phases.length+" fase terjadwal di roadmap";
   show("ov-item");
   setTimeout(()=>document.getElementById("it-name").focus(),60);
 }
@@ -1106,19 +1451,28 @@ function commit(){ render(); save(); }
 
 /* ---------- kelola status / squad / kategori ---------- */
 let mgCtx=null;
-const MG_TITLES = {statuses:"Kelola status", squads:"Kelola squad", categories:"Kelola kategori", requestors:"Kelola requestor", efforts:"Kelola effort", impacts:"Kelola impact"};
-const MG_FIELD  = {statuses:"status", squads:"squad", categories:"category", requestors:"pic", efforts:"effort", impacts:"impact"};
+const MG_TITLES = {statuses:"Kelola status", priorities:"Kelola prioritas", squads:"Kelola squad", categories:"Kelola kategori", requestors:"Kelola requestor", efforts:"Kelola effort", impacts:"Kelola impact"};
+const MG_FIELD  = {statuses:"status", priorities:"priority", squads:"squad", categories:"category", requestors:"pic", efforts:"effort", impacts:"impact"};
+/* daftar yang urutannya bermakna → tampilkan tombol ▲▼ */
+const MG_ORDERED = {
+  priorities:"Urutan menentukan peringkat: paling atas = prioritas tertinggi. Dipakai untuk mengurutkan project/fitur yang minggu assessment-nya sama.",
+  efforts:"Urutan menentukan meter effort: paling atas = pekerjaan paling ringan."
+};
 function openManage(kind){
   mgCtx=kind;
   document.getElementById("mg-title").textContent = MG_TITLES[kind];
+  const sub=document.getElementById("mg-sub");
+  sub.textContent = MG_ORDERED[kind] || ""; sub.style.display = MG_ORDERED[kind] ? "" : "none";
   renderManageList();
   show("ov-manage");
 }
 function renderManageList(){
   const list=state[mgCtx];
   const el=document.getElementById("mg-list");
+  const ordered = !!MG_ORDERED[mgCtx];
   el.innerHTML = list.length ? list.map((t,i)=>`
     <div class="tagrow" data-i="${i}">
+      ${ordered ? `<span class="mg-order"><button type="button" class="tool" data-tagact="up" data-i="${i}" title="Naikkan" ${i===0?"disabled":""}>▲</button><button type="button" class="tool" data-tagact="down" data-i="${i}" title="Turunkan" ${i===list.length-1?"disabled":""}>▼</button></span>` : ""}
       <input type="color" value="${t.color}" data-f="color" aria-label="Warna">
       <input type="text" value="${esc(t.label)}" data-f="label" placeholder="Nama" aria-label="Nama">
       <button type="button" class="tool" data-tagact="del" data-i="${i}" title="Hapus">×</button>
@@ -1131,6 +1485,14 @@ document.getElementById("mg-list").addEventListener("input", e=>{
   save(); render();
 });
 document.getElementById("mg-list").addEventListener("click", e=>{
+  const mv=e.target.closest('[data-tagact="up"],[data-tagact="down"]');
+  if(mv){
+    const i=+mv.dataset.i, j = mv.dataset.tagact==="up" ? i-1 : i+1, list=state[mgCtx];
+    if(j<0 || j>=list.length) return;
+    [list[i],list[j]]=[list[j],list[i]];
+    renderManageList(); renderFilters(); commit();
+    return;
+  }
   const b=e.target.closest('[data-tagact="del"]'); if(!b) return;
   const i=+b.dataset.i, removedId=state[mgCtx][i].id, field=MG_FIELD[mgCtx];
   state.items.forEach(it=>{ if(it[field]===removedId) it[field]=""; });
@@ -1145,7 +1507,8 @@ document.getElementById("mg-close").addEventListener("click", ()=>{
   hide("ov-manage");
   if(document.getElementById("ov-item").classList.contains("on")){
     const pc=document.getElementById("it-pic").value, sq=document.getElementById("it-squad").value, ca=document.getElementById("it-cat").value, st=document.getElementById("it-status").value;
-    const ef=document.getElementById("it-effort").value, im=document.getElementById("it-impact").value;
+    const ef=document.getElementById("it-effort").value, im=document.getElementById("it-impact").value, pr=document.getElementById("it-priority").value;
+    fillTagSelect("it-priority","priorities", findTag("priorities",pr)?pr:"");
     fillTagSelect("it-pic","requestors", findTag("requestors",pc)?pc:"");
     fillTagSelect("it-squad","squads", findTag("squads",sq)?sq:"");
     fillTagSelect("it-cat","categories", findTag("categories",ca)?ca:"");
@@ -1236,6 +1599,7 @@ document.addEventListener("click", e=>{
   if(act==="mg-requestor") openManage("requestors");
   if(act==="mg-effort") openManage("efforts");
   if(act==="mg-impact") openManage("impacts");
+  if(act==="mg-priority") openManage("priorities");
   if(act==="open-sprint") openSprintModal(+t.dataset.pos);
 });
 
@@ -1309,19 +1673,50 @@ document.getElementById("ph-del").addEventListener("click", ()=>{
 document.getElementById("ph-cancel").addEventListener("click", ()=>hide("ov-phase"));
 
 /* ---------- form project/fitur ---------- */
+function liveStatusId(){
+  const t = state.statuses.find(x=>/^(go[\s-]?live|live|rilis|released?)$/i.test(String(x.label||"").trim()));
+  return t ? t.id : null;
+}
+function setLiveUI(liveMs){
+  const cb=document.getElementById("it-live"), box=document.getElementById("it-live-box");
+  cb.checked = !!liveMs;
+  box.classList.toggle("on", !!liveMs);
+  document.getElementById("it-live-date").value = dateInputValue(liveMs || todayUTC());
+  document.getElementById("it-live-note").textContent = "";
+}
+document.getElementById("it-live").addEventListener("change", e=>{
+  const on = e.target.checked, box=document.getElementById("it-live-box");
+  box.classList.toggle("on", on);
+  const note = document.getElementById("it-live-note"); note.textContent="";
+  if(on){
+    if(!document.getElementById("it-live-date").value) document.getElementById("it-live-date").value = dateInputValue(todayUTC());
+    const sid = liveStatusId(), sel = document.getElementById("it-status");
+    if(sid && sel.value!==sid){
+      sel.value = sid;
+      note.textContent = "Status ikut diubah ke \""+findTag("statuses",sid).label+"\". Bisa diganti lagi jika perlu.";
+    }
+  }
+});
+function readItemForm(){
+  const v = id=>document.getElementById(id).value;
+  const liveOn = document.getElementById("it-live").checked;
+  const liveDate = v("it-live-date");
+  return {
+    live: liveOn ? (liveDate ? parseDateInput(liveDate) : todayUTC()) : null,
+    name: v("it-name").trim() || "Project/fitur tanpa nama",
+    pic: v("it-pic"), squad: v("it-squad"), category: v("it-cat"), status: v("it-status"),
+    priority: v("it-priority"), effort: v("it-effort"), impact: v("it-impact"), notes: v("it-notes")
+  };
+}
 document.getElementById("it-save").addEventListener("click", ()=>{
-  const name=document.getElementById("it-name").value.trim() || "Project/fitur tanpa nama";
-  const pic=document.getElementById("it-pic").value;
-  const squad=document.getElementById("it-squad").value;
-  const category=document.getElementById("it-cat").value;
-  const status=document.getElementById("it-status").value;
-  const effort=document.getElementById("it-effort").value;
-  const impact=document.getElementById("it-impact").value;
-  const notes=document.getElementById("it-notes").value;
+  const data = readItemForm(), name = data.name;
   const isNew = !itCtx;
-  if(itCtx){ Object.assign(findItem(itCtx), {name,pic,squad,category,status,effort,impact,notes}); }
-  else { state.items.push({id:uid(), name, pic, squad, category, status, effort, impact, notes, phases:[]}); }
+  const wasLive = itCtx && findItem(itCtx) ? !!findItem(itCtx).live : false;
+  if(itCtx){ Object.assign(findItem(itCtx), data); }
+  else { state.items.push(Object.assign({id:uid()}, data, {phases:[]})); }
   logActivity(isNew?"menambah project/fitur":"mengubah project/fitur", name);
+  if(data.live && !wasLive) logActivity("menandai sudah Go-live", `${name} (${fmtDY(data.live)})`);
+  if(!data.live && wasLive) logActivity("membatalkan tanda Go-live", name);
   hide("ov-item"); renderFilters(); commit();
 });
 document.getElementById("it-del").addEventListener("click", ()=>{
@@ -1331,6 +1726,28 @@ document.getElementById("it-del").addEventListener("click", ()=>{
   hide("ov-item"); renderFilters(); commit();
 });
 document.getElementById("it-cancel").addEventListener("click", ()=>hide("ov-item"));
+
+/* ---------- pindahkan ke Backlog: hapus semua fase sekaligus ---------- */
+document.getElementById("it-backlog").addEventListener("click", ()=>{
+  const it = findItem(itCtx); if(!it || !it.phases.length) return;
+  const name = document.getElementById("it-name").value.trim() || it.name;
+  const types = [...new Set([...it.phases].sort((a,b)=>a.s-b.s).map(p=>(PHASES[p.type]||PHASES.assessment).label))];
+  document.getElementById("cf-title").textContent = `Pindahkan "${name}" ke Backlog?`;
+  document.getElementById("cf-sub").textContent =
+    `${it.phases.length} fase (${types.join(", ")}) akan dihapus dari roadmap. Nama, status, prioritas, dan catatan tetap tersimpan, dan bisa dijadwalkan lagi dari tab Backlog.`;
+  show("ov-confirm");
+});
+document.getElementById("cf-cancel").addEventListener("click", ()=>hide("ov-confirm"));
+document.getElementById("cf-ok").addEventListener("click", ()=>{
+  const it = findItem(itCtx);
+  if(it){
+    const n = it.phases.length;
+    Object.assign(it, readItemForm()); // simpan juga perubahan lain yang sudah diketik di form
+    it.phases = [];
+    logActivity("memindahkan ke Backlog", `${it.name} (${n} fase dihapus)`);
+  }
+  hide("ov-confirm"); hide("ov-item"); renderFilters(); commit();
+});
 
 document.querySelectorAll(".overlay").forEach(o=>{ o.addEventListener("click", e=>{ if(e.target===o) o.classList.remove("on"); }); });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") document.querySelectorAll(".overlay.on").forEach(o=>o.classList.remove("on")); });
@@ -1349,7 +1766,7 @@ document.getElementById("yearsel").addEventListener("change", async e=>{
   if(y===currentYear) return;
   await saveCurrentNow();
   currentYear = y; await loadYear(y); subscribeYear(y); await persistActive(y);
-  filters = { status:new Set(), squad:new Set(), category:new Set(), pic:new Set(), effort:new Set(), impact:new Set() };
+  filters = emptyFilters(); searchQuery = "";
   buildYearSelect(); renderFilters(); render();
 });
 document.getElementById("year-add").addEventListener("click", ()=>{
@@ -1366,13 +1783,14 @@ document.getElementById("yr-save").addEventListener("click", async ()=>{
   currentYear = y;
   if(exists){ await loadYear(y); }
   else{
-    state = blankRoadmap(y);
+    state = mergeState(blankRoadmap(y), currentShared());
+    lastSaved.year = null;
     yearIndex.push(y); yearIndex.sort((a,b)=>a-b);
     await persistIndex(); await saveCurrentNow();
   }
   subscribeYear(y);
   await persistActive(y);
-  filters = { status:new Set(), squad:new Set(), category:new Set(), pic:new Set(), effort:new Set(), impact:new Set() };
+  filters = emptyFilters(); searchQuery = "";
   buildYearSelect(); renderFilters(); render();
   hide("ov-year");
 });
