@@ -167,8 +167,8 @@ header.top{background:var(--ink);color:#fff;padding:14px 20px;display:flex;gap:1
 .grip.l{left:0;border-radius:6px 0 0 6px}
 .grip.r{right:0;border-radius:0 6px 6px 0}
 .bar:hover .grip{opacity:1}
-.bar.ms{background:transparent!important;color:var(--c-golive);font-weight:600;justify-content:flex-start;gap:6px;padding-left:4px}
-.bar.ms i{width:11px;height:11px;background:var(--c-golive);transform:rotate(45deg);border-radius:2px;flex:0 0 auto}
+.bar.ms{background:transparent!important;color:var(--mc,var(--c-golive));font-weight:600;justify-content:flex-start;gap:6px;padding-left:4px}
+.bar.ms i{width:11px;height:11px;background:var(--mc,var(--c-golive));transform:rotate(45deg);border-radius:2px;flex:0 0 auto}
 
 .empty{padding:56px 24px;text-align:center}
 .empty h2{font-size:17px;margin:0 0 6px;font-weight:600}
@@ -274,6 +274,33 @@ textarea#csv{width:100%;height:180px;border:1px solid var(--line-strong);border-
   .wrap{display:block;overflow:visible;padding:0}
   .board{overflow:visible;border-color:var(--line-strong);height:auto;max-height:none}
 }
+/* ---------- v3: tahapan custom ---------- */
+.mg-ms{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--ink-soft);white-space:nowrap;flex:0 0 auto;cursor:pointer}
+.mg-ms input{margin:0}
+.mg-use{font-size:11px;color:var(--muted);white-space:nowrap;flex:0 0 auto}
+.mg-warn{background:#FDEEEE;color:#A33;border-radius:8px;padding:9px 12px;font-size:12.5px;margin:0 0 10px}
+.legend .lg-manage{border:0;background:none;color:#2F5FE0;font-size:12px;padding:0 4px;text-decoration:underline;text-underline-offset:2px}
+/* ---------- v3: login ---------- */
+.authscreen{position:fixed;inset:0;z-index:200;background:var(--ink);display:none;align-items:center;justify-content:center;padding:16px}
+.authscreen.on{display:flex}
+.authcard{background:var(--surface);color:var(--ink);border-radius:14px;padding:28px 24px;width:100%;max-width:380px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.authcard .logo{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.authcard .logo span{color:#2F5FE0}
+.authcard .tag{color:var(--muted);font-size:13px;margin:2px 0 20px}
+.authcard .f input{width:100%;border:1px solid var(--line-strong);border-radius:8px;padding:10px 11px;background:var(--surface);color:var(--ink)}
+.authcard .f input:focus{outline:2px solid #2F5FE0;outline-offset:-1px;border-color:transparent}
+.authbtn{width:100%;border:0;background:var(--ink);color:#fff;border-radius:8px;padding:11px;font-weight:600;margin-top:6px}
+.authbtn:disabled{opacity:.6;cursor:default}
+.authmsg{font-size:12.5px;margin:10px 0 0;min-height:18px}
+.authmsg.err{color:var(--danger)}
+.authmsg.ok{color:#16A34A}
+.authlink{border:0;background:none;color:#2F5FE0;font-size:12.5px;padding:0;margin-top:12px}
+.authnote{color:var(--muted);font-size:11.5px;margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.acct[hidden]{display:none!important}
+.acct{display:flex;align-items:center;gap:8px;color:#C6CEE0;font-size:12.5px}
+.acct b{color:#fff;font-weight:600;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:bottom}
+.acct .btn{padding:5px 10px}
+.hist-em{color:var(--muted);font-weight:400;font-size:11.5px}
 </style>
 </head>
 <body>
@@ -300,6 +327,7 @@ textarea#csv{width:100%;height:180px;border:1px solid var(--line-strong);border-
   <div class="acts">
     <div class="viewtabs" id="viewtabs"></div>
     <button class="btn" id="history-btn" type="button">Riwayat</button>
+    <span class="acct" id="acct" hidden><span>👤 <b id="acct-name" title=""></b></span><button class="btn" id="acct-rename" type="button" title="Ubah nama tampilan">✎</button><button class="btn" id="logout-btn" type="button">Keluar</button></span>
     <button class="btn primary" id="add-item">Tambah project/fitur</button>
   </div>
 </header>
@@ -311,11 +339,31 @@ textarea#csv{width:100%;height:180px;border:1px solid var(--line-strong);border-
   <div class="board" id="board"><div class="inner" id="inner"></div></div>
 </main>
 
+<!-- layar login (v3) -->
+<div class="authscreen" id="auth-screen" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+  <form class="authcard" id="auth-form" novalidate>
+    <div class="logo" id="auth-title">K<span>Plan</span></div>
+    <p class="tag">Roadmap Planner — masuk untuk melanjutkan</p>
+    <div class="f">
+      <label for="auth-email">Email</label>
+      <input type="email" id="auth-email" autocomplete="username" required>
+    </div>
+    <div class="f">
+      <label for="auth-pass">Password</label>
+      <input type="password" id="auth-pass" autocomplete="current-password" required>
+    </div>
+    <button type="submit" class="authbtn" id="auth-submit">Masuk</button>
+    <p class="authmsg" id="auth-msg" aria-live="polite"></p>
+    <button type="button" class="authlink" id="auth-forgot">Lupa password?</button>
+    <p class="authnote">Belum punya akun? Minta admin KPlan untuk membuatkan akun.</p>
+  </form>
+</div>
+
 <!-- modal riwayat perubahan -->
 <div class="overlay" id="ov-history">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="hist-title">
     <h3 id="hist-title">Riwayat perubahan</h3>
-    <p class="sub">Dicatat per browser berdasarkan nama yang diisi masing-masing orang — bukan login sungguhan, jadi bisa saja diisi asal oleh siapa pun.</p>
+    <p class="sub">Dicatat otomatis berdasarkan akun yang login (40 perubahan terakhir per tahun roadmap).</p>
     <div id="hist-list" style="max-height:340px;overflow:auto"></div>
     <div class="sheet-acts"><button class="b2 grow" id="hist-close">Tutup</button></div>
   </div>
@@ -324,14 +372,15 @@ textarea#csv{width:100%;height:180px;border:1px solid var(--line-strong);border-
 <!-- modal isi nama (sekali per browser) -->
 <div class="overlay" id="ov-whoami">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="who-title">
-    <h3 id="who-title">Siapa Anda?</h3>
-    <p class="sub">Nama ini dipakai untuk menandai perubahan yang Anda buat (tersimpan di browser ini saja, bukan akun/login). Boleh dikosongkan.</p>
+    <h3 id="who-title">Nama tampilan</h3>
+    <p class="sub">Nama ini tersimpan di akun Anda dan ditampilkan di Riwayat serta saat Anda sedang mengedit project/fitur.</p>
     <div class="f">
       <label for="who-name">Nama</label>
       <input type="text" id="who-name" placeholder="Misal: Agung">
     </div>
     <div class="sheet-acts">
-      <button class="b2 grow" id="who-save">Mulai</button>
+      <button class="b2 grow" id="who-cancel">Nanti saja</button>
+      <button class="b2 dark" id="who-save">Simpan</button>
     </div>
   </div>
 </div>
@@ -341,7 +390,7 @@ textarea#csv{width:100%;height:180px;border:1px solid var(--line-strong);border-
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ph-title">
     <h3 id="ph-title">Tambah fase</h3>
     <div class="f">
-      <label>Tahapan</label>
+      <div class="f-head"><label>Tahapan</label><button type="button" class="linklike" data-act="mg-stage">Kelola tahapan</button></div>
       <div class="chips" id="ph-types"></div>
     </div>
     <div class="two">
@@ -508,6 +557,7 @@ textarea#csv{width:100%;height:180px;border:1px solid var(--line-strong);border-
 
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
 <script>
 "use strict";
 
@@ -524,35 +574,35 @@ const firebaseConfig = {
   messagingSenderId: "1061464882716",
   appId: "1:1061464882716:web:ac62b419137d815b1fa9d9"
 };
-let db = null;
+let db = null, auth = null;
 let FIREBASE_READY = false;
 try{
   if(typeof firebase !== "undefined" && firebaseConfig.apiKey !== "ISI_DARI_FIREBASE_CONSOLE"){
     firebase.initializeApp(firebaseConfig);
     db = firebase.firestore();
+    auth = firebase.auth();
     FIREBASE_READY = true;
   }
 }catch(err){
   console.warn("Firebase tidak tersedia di lingkungan ini (mis. preview Claude) — berjalan tanpa penyimpanan cloud:", err);
 }
 /* ================================================================
-   Rule Firestore yang perlu ditempel di tab "Rules" project Anda:
+   Rule Firestore v3 (wajib login) — tempel di tab "Rules":
 
    rules_version = '2';
    service cloud.firestore {
      match /databases/{database}/documents {
        match /roadmap_kv/{docId} {
-         allow read, write: if true;
+         allow read, write: if request.auth != null;
        }
        match /roadmap_locks/{docId} {
-         allow read, write: if true;
+         allow read, write: if request.auth != null;
        }
      }
    }
 
-   Catatan: rule ini terbuka bagi siapa pun yang tahu project id-nya
-   (tidak ada login). Cukup aman untuk alat internal pribadi, tapi
-   kalau nanti mau lebih aman, bisa ditambah Firebase Authentication.
+   Akun dibuat oleh admin di Firebase Console > Authentication > Users
+   (tidak ada pendaftaran mandiri di aplikasi).
    ================================================================ */
 
 /* ================= waktu: hari kerja & sprint fleksibel ================= */
@@ -634,15 +684,19 @@ function findSprintPosForDate(ms){
 const NOW_MS = todayUTC();
 
 /* ================= data acuan ================= */
-const PHASES = {
-  assessment:  {label:"Assessment",  color:"var(--c-assessment)"},
-  development: {label:"Development", color:"var(--c-development)"},
-  testing:     {label:"Testing",     color:"var(--c-testing)"},
-  uat:         {label:"UAT",         color:"var(--c-uat)"},
-  sosialisasi: {label:"Sosialisasi", color:"var(--c-sosialisasi)"},
-  golive:      {label:"Go-live",     color:"var(--c-golive)", milestone:true}
-};
-const ORDER = Object.keys(PHASES);
+/* v3: tahapan (Assessment, Development, ...) kini daftar terkelola di state.stages.
+   id bawaan = kunci lama, sehingga fase yang sudah ada otomatis terpetakan. */
+function defaultStages(){ return [
+  {id:"assessment",  label:"Assessment",  color:"#6B7A99"},
+  {id:"development", label:"Development", color:"#2F5FE0"},
+  {id:"testing",     label:"Testing",     color:"#7B4FD6"},
+  {id:"uat",         label:"UAT",         color:"#E0742F"},
+  {id:"sosialisasi", label:"Sosialisasi", color:"#0E9C8A"},
+  {id:"golive",      label:"Go-live",     color:"#16A34A", milestone:true}
+]; }
+const UNKNOWN_STAGE = {id:"", label:"(tahapan terhapus)", color:"#8892A6"};
+function stageList(){ return (state && Array.isArray(state.stages) && state.stages.length) ? state.stages : defaultStages(); }
+function stageMeta(id){ return stageList().find(t=>t.id===id) || Object.assign({}, UNKNOWN_STAGE, {id}); }
 const uid = ()=> Math.random().toString(36).slice(2,9);
 const safeLS = {
   get(k){ try{ return localStorage.getItem(k); }catch(err){ return null; } },
@@ -696,7 +750,7 @@ function blankRoadmap(year){
     sprintDur:{}, numberAnchor:{pos:0, number:1},
     start:0, count:6,
     statuses:defaultStatuses(), squads:defaultSquads(), categories:defaultCategories(), requestors:defaultRequestors(),
-    efforts:defaultEfforts(), impacts:defaultImpacts(), priorities:defaultPriorities(),
+    efforts:defaultEfforts(), impacts:defaultImpacts(), priorities:defaultPriorities(), stages:defaultStages(),
     items:[]
   };
 }
@@ -710,7 +764,7 @@ function sample(){
     sprintDur:{}, numberAnchor:{pos:0, number:1},
     start:s0, count:6,
     statuses:defaultStatuses(), squads:defaultSquads(), categories:defaultCategories(), requestors:defaultRequestors(),
-    efforts:defaultEfforts(), impacts:defaultImpacts(), priorities:defaultPriorities(),
+    efforts:defaultEfforts(), impacts:defaultImpacts(), priorities:defaultPriorities(), stages:defaultStages(),
     items:[
       {id:uid(), name:"Redesain SimQ Report", pic:"casemix", squad:"ai", status:"inprogress", category:"initiative", effort:"medium", impact:"efisiensi", phases:[
         {id:uid(),type:"assessment",s:t(s0,0),e:t(s0,0)},
@@ -739,7 +793,9 @@ function emptyFilters(){ return { live:new Set(), status:new Set(), priority:new
 let filters = emptyFilters();
 let currentYear = null;
 let yearIndex = [];
-let myName = safeLS.get("roadmap:myName") || "";
+let myName = "";      // v3: diisi dari akun yang login
+let myEmail = "";
+let myUid = "";
 let pendingRemoteState = null;
 let unsubscribeYear = null;
 
@@ -765,6 +821,7 @@ function normalizeState(d){
   d.statuses=d.statuses||[]; d.squads=d.squads||[]; d.categories=d.categories||[]; d.requestors=d.requestors||[];
   d.efforts=d.efforts||[]; d.impacts=d.impacts||[];
   if(!Array.isArray(d.priorities)) d.priorities = defaultPriorities(); // roadmap lama: isi default sekali
+  if(!Array.isArray(d.stages) || !d.stages.length) d.stages = defaultStages(); // v3: tahapan custom
   d.sprintDur=d.sprintDur||{}; d.numberAnchor=d.numberAnchor||{pos:0,number:1};
   d.items = Array.isArray(d.items) ? d.items : [];
   d.activityLog = Array.isArray(d.activityLog) ? d.activityLog : [];
@@ -776,7 +833,7 @@ function normalizeState(d){
      roadmap:year:<tahun>  → judul, sprint, fase, project yang punya fase, riwayat
      roadmap:shared        → Backlog (project tanpa fase) + semua daftar dropdown  */
 const SHARED_KEY = "roadmap:shared";
-const LIST_KINDS = ["statuses","priorities","squads","categories","requestors","efforts","impacts"];
+const LIST_KINDS = ["statuses","priorities","squads","categories","requestors","efforts","impacts","stages"];
 const LIST_FIELD = {statuses:"status", priorities:"priority", squads:"squad", categories:"category", requestors:"pic", efforts:"effort", impacts:"impact"};
 function splitState(st){
   const year = {}, shared = {schema:1};
@@ -791,6 +848,7 @@ function normalizeShared(sh){
   sh = sh || {};
   sh.backlog = Array.isArray(sh.backlog) ? sh.backlog : [];
   LIST_KINDS.forEach(k=>{ if(!Array.isArray(sh[k])) sh[k] = []; });
+  if(!sh.stages.length) sh.stages = defaultStages(); // v3: data bersama lama belum punya daftar tahapan
   return sh;
 }
 function mergeState(yearDoc, sharedDoc){
@@ -851,7 +909,7 @@ async function migrateToShared(){
 
 function logActivity(action, detail){
   state.activityLog = state.activityLog || [];
-  state.activityLog.unshift({name: myName||"Tanpa nama", action, detail, at: Date.now()});
+  state.activityLog.unshift({name: myName||myEmail||"Tanpa nama", email: myEmail, uid: myUid, action, detail, at: Date.now()});
   if(state.activityLog.length>40) state.activityLog.length = 40;
 }
 let saveTimer=null;
@@ -1070,9 +1128,9 @@ function passesSearch(it){
 /* ---------- legenda ---------- */
 function renderLegend(){
   const el=document.getElementById("legend");
-  el.innerHTML = ORDER.map(k=>{ const p=PHASES[k];
-    return `<span class="lg"><span class="sw ${p.milestone?'dia':''}" style="background:${p.color}"></span>${p.label}</span>`;
-  }).join("") + `<span class="hint">Geser bar untuk menggeser minggu · tarik ujungnya untuk ubah durasi · klik judul sprint untuk rename/atur panjang · klik ✎ untuk atur detail, prioritas, tanda Go-live, atau pindahkan ke Backlog</span>`;
+  el.innerHTML = stageList().map(p=>
+    `<span class="lg"><span class="sw ${p.milestone?'dia':''}" style="background:${p.color}"></span>${esc(p.label)}</span>`
+  ).join("") + `<button type="button" class="lg-manage" data-act="mg-stage">Kelola tahapan</button>` + `<span class="hint">Geser bar untuk menggeser minggu · tarik ujungnya untuk ubah durasi · klik judul sprint untuk rename/atur panjang · klik ✎ untuk atur detail, prioritas, tanda Go-live, atau pindahkan ke Backlog</span>`;
 }
 
 /* ---------- filter bar ---------- */
@@ -1146,7 +1204,8 @@ function passesFilters(it){
 
 /* ---------- sort: assessment terdekat dulu ---------- */
 function sortKey(it){
-  const asm = it.phases.filter(p=>p.type==="assessment").map(p=>p.s);
+  const firstStage = stageList()[0].id; // v3: patokan = tahapan pertama dalam urutan
+  const asm = it.phases.filter(p=>p.type===firstStage).map(p=>p.s);
   if(asm.length) return Math.min(...asm);
   if(it.phases.length) return Math.min(...it.phases.map(p=>p.s));
   return Infinity;
@@ -1198,6 +1257,7 @@ document.getElementById("viewtabs").addEventListener("click", e=>{
 
 function render(){
   document.getElementById("title").value = state.title;
+  renderLegend();
   buildViewTabs();
   document.getElementById("sprintrange").style.display = viewMode==="backlog" ? "none" : "";
   if(viewMode==="backlog") return renderBacklogView();
@@ -1303,14 +1363,14 @@ function renderRoadmapView(){
         const ls = clipL ? 0 : colIndexOf.get(p.s);
         const le = clipR ? n-1 : colIndexOf.get(p.e);
         if(ls==null || le==null || le<ls) return "";
-        const meta = PHASES[p.type] || PHASES.assessment;
+        const meta = stageMeta(p.type);
         const cls = ["bar", meta.milestone?"ms":"", clipL?"clip-l":"", clipR?"clip-r":""].join(" ");
         const grips = meta.milestone ? "" : `<span class="grip l" data-grip="l"></span><span class="grip r" data-grip="r"></span>`;
-        const inside = meta.milestone ? `<i></i><span>${meta.label}${it.live?' ✓':''}</span>` : `<span>${meta.label}</span>`;
+        const inside = meta.milestone ? `<i></i><span>${esc(meta.label)}${it.live?' ✓':''}</span>` : `<span>${esc(meta.label)}</span>`;
         const cs=chunkOf(p.s), ce=chunkOf(p.e);
         const tip = `${meta.label}: ${fmtD(cs.wStart)} – ${fmtD(ce.wEnd)} (Sprint ${sprintNumber(cs.sprintPos)}${cs.sprintPos!==ce.sprintPos?'–'+sprintNumber(ce.sprintPos):''})`;
         return `<button class="${cls}" data-act="phase" data-item="${it.id}" data-phase="${p.id}"
-          style="grid-column:${ls+2} / span ${le-ls+1};grid-row:${(p._lane||0)+1};background:${meta.color}" title="${esc(tip)}">${grips}${inside}</button>`;
+          style="grid-column:${ls+2} / span ${le-ls+1};grid-row:${(p._lane||0)+1};background:${meta.color};--mc:${meta.color}" title="${esc(tip)}">${grips}${inside}</button>`;
       }).join("");
 
       const badges = allBadges(it);
@@ -1369,7 +1429,7 @@ async function tryAcquireLock(itemId){
         return {ok:false, name:d.name||"seseorang"};
       }
     }
-    await ref.set({name:myName||"Tanpa nama", clientId:myClientId, at:Date.now()});
+    await ref.set({name:myName||myEmail||"Tanpa nama", email:myEmail, uid:myUid, clientId:myClientId, at:Date.now()});
     lockedItemId = itemId;
     return {ok:true};
   }catch(err){ console.warn("Cek lock gagal, lanjut tanpa lock:", err); return {ok:true}; }
@@ -1390,7 +1450,7 @@ async function openPhase(itemId, phaseId, presetFlat){
   document.getElementById("ph-title").textContent = p ? "Ubah fase" : "Tambah fase";
   document.getElementById("ph-del").style.display = p ? "" : "none";
   const chips=document.getElementById("ph-types");
-  chips.innerHTML = ORDER.map(k=>`<button class="chip" data-type="${k}" aria-pressed="${k===phCtx.type}"><i style="background:${PHASES[k].color}"></i>${PHASES[k].label}</button>`).join("");
+  renderStageChips();
   fillWeekSelect("ph-s"); fillWeekSelect("ph-e");
   const s = p ? p.s : (presetFlat!=null ? presetFlat : encodeFlat(state.start,0));
   const e = p ? p.e : s;
@@ -1399,14 +1459,21 @@ async function openPhase(itemId, phaseId, presetFlat){
   syncMilestone();
   show("ov-phase");
 }
-function nextType(it){ for(const k of ORDER) if(!it.phases.some(p=>p.type===k)) return k; return "development"; }
+function renderStageChips(){
+  const list = stageList();
+  if(!list.some(t=>t.id===phCtx.type) && !(phCtx.phaseId)) phCtx.type = list[0].id;
+  const extra = list.some(t=>t.id===phCtx.type) ? "" : // fase lama yang tahapannya sudah tidak ada
+    `<button class="chip" data-type="${esc(phCtx.type)}" aria-pressed="true"><i style="background:${UNKNOWN_STAGE.color}"></i>${UNKNOWN_STAGE.label}</button>`;
+  document.getElementById("ph-types").innerHTML = list.map(t=>`<button class="chip" data-type="${esc(t.id)}" aria-pressed="${t.id===phCtx.type}"><i style="background:${t.color}"></i>${esc(t.label)}${t.milestone?' ◆':''}</button>`).join("") + extra;
+}
+function nextType(it){ const list=stageList(); for(const t of list) if(!it.phases.some(p=>p.type===t.id)) return t.id; return list[Math.min(1,list.length-1)].id; }
 function fillWeekSelect(id){
   const sel=document.getElementById(id);
   const from=state.start-4, to=state.start+state.count+10;
   const t=buildWeekTable(from,to);
   sel.innerHTML = t.map(c=>`<option value="${c.flat}">Sprint ${sprintNumber(c.sprintPos)} · W${c.isoNo} · ${fmtD(c.wStart)}-${fmtD(c.wEnd)}</option>`).join("");
 }
-function syncMilestone(){ document.getElementById("ph-ewrap").style.visibility = PHASES[phCtx.type].milestone ? "hidden" : "visible"; }
+function syncMilestone(){ document.getElementById("ph-ewrap").style.visibility = stageMeta(phCtx.type).milestone ? "hidden" : "visible"; }
 
 /* ---------- modal project/fitur ---------- */
 let itCtx=null;
@@ -1451,15 +1518,33 @@ function commit(){ render(); save(); }
 
 /* ---------- kelola status / squad / kategori ---------- */
 let mgCtx=null;
-const MG_TITLES = {statuses:"Kelola status", priorities:"Kelola prioritas", squads:"Kelola squad", categories:"Kelola kategori", requestors:"Kelola requestor", efforts:"Kelola effort", impacts:"Kelola impact"};
+const MG_TITLES = {stages:"Kelola tahapan", statuses:"Kelola status", priorities:"Kelola prioritas", squads:"Kelola squad", categories:"Kelola kategori", requestors:"Kelola requestor", efforts:"Kelola effort", impacts:"Kelola impact"};
 const MG_FIELD  = {statuses:"status", priorities:"priority", squads:"squad", categories:"category", requestors:"pic", efforts:"effort", impacts:"impact"};
 /* daftar yang urutannya bermakna → tampilkan tombol ▲▼ */
 const MG_ORDERED = {
+  stages:"Urutan menentukan urutan tahapan di legenda dan pilihan fase. Tahapan paling atas dipakai sebagai patokan sorting roadmap. Centang \"Titik\" untuk tahapan berupa satu titik waktu (seperti Go-live).",
   priorities:"Urutan menentukan peringkat: paling atas = prioritas tertinggi. Dipakai untuk mengurutkan project/fitur yang minggu assessment-nya sama.",
   efforts:"Urutan menentukan meter effort: paling atas = pekerjaan paling ringan."
 };
+let mgSnapshot = null;
+/* ringkas perubahan tahapan jadi satu entri Riwayat saat modal ditutup */
+function logStageChanges(){
+  if(!mgSnapshot) return;
+  const before = mgSnapshot, after = state.stages; mgSnapshot = null;
+  const parts = [];
+  const added = after.filter(t=>!before.some(b=>b.id===t.id)).map(t=>t.label);
+  if(added.length) parts.push("tambah "+added.join(", "));
+  after.forEach(t=>{ const b=before.find(x=>x.id===t.id); if(!b) return;
+    if(b.label!==t.label) parts.push(`ubah nama ${b.label} → ${t.label}`);
+    if(!!b.milestone!==!!t.milestone) parts.push(`${t.label} jadi ${t.milestone?"titik":"rentang waktu"}`); });
+  const common = id=>before.some(b=>b.id===id) && after.some(a=>a.id===id);
+  const o1 = before.filter(b=>common(b.id)).map(b=>b.id).join(), o2 = after.filter(a=>common(a.id)).map(a=>a.id).join();
+  if(o1!==o2) parts.push("urutan: "+after.map(t=>t.label).join(" → "));
+  if(parts.length){ logActivity("mengubah tahapan", parts.join("; ")); save(); }
+}
 function openManage(kind){
-  mgCtx=kind;
+  mgCtx=kind; mgWarn="";
+  mgSnapshot = kind==="stages" ? JSON.parse(JSON.stringify(state.stages)) : null;
   document.getElementById("mg-title").textContent = MG_TITLES[kind];
   const sub=document.getElementById("mg-sub");
   sub.textContent = MG_ORDERED[kind] || ""; sub.style.display = MG_ORDERED[kind] ? "" : "none";
@@ -1475,16 +1560,44 @@ function renderManageList(){
       ${ordered ? `<span class="mg-order"><button type="button" class="tool" data-tagact="up" data-i="${i}" title="Naikkan" ${i===0?"disabled":""}>▲</button><button type="button" class="tool" data-tagact="down" data-i="${i}" title="Turunkan" ${i===list.length-1?"disabled":""}>▼</button></span>` : ""}
       <input type="color" value="${t.color}" data-f="color" aria-label="Warna">
       <input type="text" value="${esc(t.label)}" data-f="label" placeholder="Nama" aria-label="Nama">
+      ${mgCtx==="stages" ? `<label class="mg-ms" title="Tahapan berupa satu titik waktu, tanpa durasi"><input type="checkbox" data-f="milestone" ${t.milestone?"checked":""}>Titik</label>` : ""}
       <button type="button" class="tool" data-tagact="del" data-i="${i}" title="Hapus">×</button>
     </div>`).join("") : `<p class="mg-empty">Belum ada item. Tambahkan salah satu di bawah.</p>`;
+  if(mgCtx==="stages" && mgWarn) el.insertAdjacentHTML("afterbegin", `<p class="mg-warn">${esc(mgWarn)}</p>`);
+}
+let mgWarn = "";
+/* hitung pemakaian tahapan di SEMUA tahun (bukan hanya tahun yang sedang dibuka) */
+async function countStageUsage(stageId){
+  const found = new Map(); // itemId -> nama
+  state.items.forEach(it=>{ if(it.phases.some(p=>p.type===stageId)) found.set(it.id, it.name); });
+  const years = [];
+  for(const y of yearIndex){
+    if(y===currentYear) continue;
+    const v = await kvGet(yearKey(y)); if(!v) continue;
+    let d=null; try{ d=JSON.parse(v); }catch(err){}
+    if(!d || !Array.isArray(d.items)) continue;
+    let hit=false;
+    d.items.forEach(it=>{ if(Array.isArray(it.phases) && it.phases.some(p=>p.type===stageId)){ found.set(it.id, it.name); hit=true; } });
+    if(hit) years.push(y);
+  }
+  if(state.items.some(it=>it.phases.some(p=>p.type===stageId))) years.unshift(currentYear);
+  return {count:found.size, names:[...found.values()], years};
 }
 document.getElementById("mg-list").addEventListener("input", e=>{
   const row=e.target.closest(".tagrow"); if(!row) return;
   const i=+row.dataset.i, f=e.target.dataset.f;
+  if(e.target.type==="checkbox") return; // ditangani di event change
   state[mgCtx][i][f]=e.target.value;
   save(); render();
 });
-document.getElementById("mg-list").addEventListener("click", e=>{
+document.getElementById("mg-list").addEventListener("change", e=>{
+  if(e.target.type!=="checkbox") return;
+  const row=e.target.closest(".tagrow"); if(!row) return;
+  const t=state[mgCtx][+row.dataset.i]; if(!t) return;
+  if(e.target.checked) t.milestone=true; else delete t.milestone;
+  save(); render();
+});
+document.getElementById("mg-list").addEventListener("click", async e=>{
   const mv=e.target.closest('[data-tagact="up"],[data-tagact="down"]');
   if(mv){
     const i=+mv.dataset.i, j = mv.dataset.tagact==="up" ? i-1 : i+1, list=state[mgCtx];
@@ -1494,17 +1607,38 @@ document.getElementById("mg-list").addEventListener("click", e=>{
     return;
   }
   const b=e.target.closest('[data-tagact="del"]'); if(!b) return;
+  if(mgCtx==="stages"){
+    const i=+b.dataset.i, st=state.stages[i]; if(!st) return;
+    if(state.stages.length<=1){ mgWarn="Minimal harus ada satu tahapan."; renderManageList(); return; }
+    b.disabled=true;
+    const u = await countStageUsage(st.id);
+    if(u.count){
+      const shown = u.names.slice(0,3).map(n=>`"${n}"`).join(", ") + (u.count>3?` dan ${u.count-3} lainnya`:"");
+      mgWarn = `"${st.label}" tidak bisa dihapus karena dipakai di ${u.count} project/fitur (${shown}; tahun ${u.years.join(", ")}). Ubah atau hapus fase tersebut dulu.`;
+      renderManageList(); return;
+    }
+    const idx = state.stages.findIndex(t=>t.id===st.id);
+    if(idx>=0) state.stages.splice(idx,1);
+    if(mgSnapshot) mgSnapshot = mgSnapshot.filter(t=>t.id!==st.id);
+    mgWarn = "";
+    logActivity("menghapus tahapan", st.label);
+    renderManageList(); renderFilters(); commit();
+    return;
+  }
   const i=+b.dataset.i, removedId=state[mgCtx][i].id, field=MG_FIELD[mgCtx];
   state.items.forEach(it=>{ if(it[field]===removedId) it[field]=""; });
   state[mgCtx].splice(i,1);
   renderManageList(); renderFilters(); commit();
 });
 document.getElementById("mg-add").addEventListener("click", ()=>{
-  state[mgCtx].push({id:uid(), label:"Baru", color:"#8892A6"});
+  state[mgCtx].push({id:uid(), label: mgCtx==="stages" ? "Tahapan baru" : "Baru", color:"#8892A6"});
+  if(mgCtx==="stages") mgWarn="";
   renderManageList(); save(); render();
 });
 document.getElementById("mg-close").addEventListener("click", ()=>{
+  if(mgCtx==="stages") logStageChanges();
   hide("ov-manage");
+  if(document.getElementById("ov-phase").classList.contains("on") && phCtx){ renderStageChips(); syncMilestone(); }
   if(document.getElementById("ov-item").classList.contains("on")){
     const pc=document.getElementById("it-pic").value, sq=document.getElementById("it-squad").value, ca=document.getElementById("it-cat").value, st=document.getElementById("it-status").value;
     const ef=document.getElementById("it-effort").value, im=document.getElementById("it-impact").value, pr=document.getElementById("it-priority").value;
@@ -1600,6 +1734,7 @@ document.addEventListener("click", e=>{
   if(act==="mg-effort") openManage("efforts");
   if(act==="mg-impact") openManage("impacts");
   if(act==="mg-priority") openManage("priorities");
+  if(act==="mg-stage") openManage("stages");
   if(act==="open-sprint") openSprintModal(+t.dataset.pos);
 });
 
@@ -1653,12 +1788,12 @@ document.getElementById("ph-s").addEventListener("change", e=>{
 document.getElementById("ph-save").addEventListener("click", ()=>{
   const it=findItem(phCtx.itemId); if(!it) return hide("ov-phase");
   const s=+document.getElementById("ph-s").value;
-  const ms=PHASES[phCtx.type].milestone;
+  const ms=stageMeta(phCtx.type).milestone;
   const en = ms ? s : Math.max(s, +document.getElementById("ph-e").value);
   const isNew = !phCtx.phaseId;
   if(phCtx.phaseId){ Object.assign(findPhase(phCtx.itemId,phCtx.phaseId), {type:phCtx.type,s,e:en}); }
   else { it.phases.push({id:uid(), type:phCtx.type, s, e:en}); }
-  logActivity(isNew?"menambah fase":"mengubah fase", `${it.name} — ${PHASES[phCtx.type].label}`);
+  logActivity(isNew?"menambah fase":"mengubah fase", `${it.name} — ${stageMeta(phCtx.type).label}`);
   hide("ov-phase"); commit();
 });
 document.getElementById("ph-del").addEventListener("click", ()=>{
@@ -1666,7 +1801,7 @@ document.getElementById("ph-del").addEventListener("click", ()=>{
   if(it){
     const p = findPhase(phCtx.itemId, phCtx.phaseId);
     it.phases = it.phases.filter(p=>p.id!==phCtx.phaseId);
-    logActivity("menghapus fase", `${it.name}${p?' — '+PHASES[p.type].label:''}`);
+    logActivity("menghapus fase", `${it.name}${p?' — '+stageMeta(p.type).label:''}`);
   }
   hide("ov-phase"); commit();
 });
@@ -1731,7 +1866,7 @@ document.getElementById("it-cancel").addEventListener("click", ()=>hide("ov-item
 document.getElementById("it-backlog").addEventListener("click", ()=>{
   const it = findItem(itCtx); if(!it || !it.phases.length) return;
   const name = document.getElementById("it-name").value.trim() || it.name;
-  const types = [...new Set([...it.phases].sort((a,b)=>a.s-b.s).map(p=>(PHASES[p.type]||PHASES.assessment).label))];
+  const types = [...new Set([...it.phases].sort((a,b)=>a.s-b.s).map(p=>stageMeta(p.type).label))];
   document.getElementById("cf-title").textContent = `Pindahkan "${name}" ke Backlog?`;
   document.getElementById("cf-sub").textContent =
     `${it.phases.length} fase (${types.join(", ")}) akan dihapus dari roadmap. Nama, status, prioritas, dan catatan tetap tersimpan, dan bisa dijadwalkan lagi dari tab Backlog.`;
@@ -1797,14 +1932,69 @@ document.getElementById("yr-save").addEventListener("click", async ()=>{
 window.addEventListener("resize", ()=>requestAnimationFrame(stickyOffsets));
 
 /* ---------- identitas ringan & riwayat ---------- */
-function ensureIdentity(){
-  if(safeLS.get("roadmap:askedName")) return;
-  show("ov-whoami");
+/* ---------- akun (v3): nama tampilan disimpan di profil Firebase Auth ---------- */
+function updateAcctChip(){
+  const box = document.getElementById("acct");
+  if(!myUid){ box.hidden = true; return; }
+  box.hidden = false;
+  const el = document.getElementById("acct-name");
+  el.textContent = myName || myEmail; el.title = myEmail;
 }
-document.getElementById("who-save").addEventListener("click", ()=>{
+function askDisplayName(){
+  document.getElementById("who-name").value = myName || "";
+  show("ov-whoami");
+  setTimeout(()=>document.getElementById("who-name").focus(),60);
+}
+document.getElementById("who-save").addEventListener("click", async ()=>{
   const v = document.getElementById("who-name").value.trim();
-  myName = v; safeLS.set("roadmap:myName", v); safeLS.set("roadmap:askedName","1");
-  hide("ov-whoami");
+  if(v && auth && auth.currentUser){
+    try{ await auth.currentUser.updateProfile({displayName: v}); }catch(err){ console.warn("Gagal menyimpan nama tampilan:", err); }
+    myName = v;
+  }
+  safeLS.set("roadmap:askedName:"+myUid, "1");
+  updateAcctChip(); hide("ov-whoami");
+});
+document.getElementById("who-cancel").addEventListener("click", ()=>{ safeLS.set("roadmap:askedName:"+myUid, "1"); hide("ov-whoami"); });
+document.getElementById("acct-rename").addEventListener("click", askDisplayName);
+document.getElementById("logout-btn").addEventListener("click", async ()=>{
+  if(!confirm("Keluar dari KPlan?")) return;
+  try{ await saveCurrentNow(); }catch(err){}
+  if(lockedItemId) await releaseLock(lockedItemId);
+  try{ await auth.signOut(); }catch(err){}
+  location.reload();
+});
+
+/* ---------- layar login ---------- */
+const AUTH_ERR = {
+  "auth/invalid-email":"Format email tidak valid.",
+  "auth/missing-password":"Password belum diisi.",
+  "auth/invalid-credential":"Email atau password salah.",
+  "auth/invalid-login-credentials":"Email atau password salah.",
+  "auth/wrong-password":"Email atau password salah.",
+  "auth/user-not-found":"Email atau password salah.",
+  "auth/user-disabled":"Akun ini dinonaktifkan. Hubungi admin KPlan.",
+  "auth/too-many-requests":"Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.",
+  "auth/network-request-failed":"Tidak ada koneksi internet.",
+  "auth/operation-not-allowed":"Login email/password belum diaktifkan di Firebase (Authentication > Sign-in method).",
+  "auth/unauthorized-domain":"Domain website ini belum didaftarkan di Firebase (Authentication > Settings > Authorized domains)."
+};
+function authMsg(text, kind){ const m=document.getElementById("auth-msg"); m.textContent=text||""; m.className="authmsg"+(kind?" "+kind:""); }
+document.getElementById("auth-form").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const email = document.getElementById("auth-email").value.trim();
+  const pass = document.getElementById("auth-pass").value;
+  if(!email || !pass){ authMsg("Isi email dan password.", "err"); return; }
+  const btn = document.getElementById("auth-submit");
+  btn.disabled = true; btn.textContent = "Memeriksa..."; authMsg("");
+  try{ await auth.signInWithEmailAndPassword(email, pass); }
+  catch(err){ authMsg(AUTH_ERR[err.code] || ("Gagal masuk: "+(err.message||err.code)), "err"); }
+  btn.disabled = false; btn.textContent = "Masuk";
+});
+document.getElementById("auth-forgot").addEventListener("click", async ()=>{
+  const email = document.getElementById("auth-email").value.trim();
+  if(!email){ authMsg("Isi email Anda dulu, lalu klik \"Lupa password?\" lagi.", "err"); document.getElementById("auth-email").focus(); return; }
+  try{ await auth.sendPasswordResetEmail(email); authMsg("Jika email terdaftar, link reset password sudah dikirim. Cek inbox/spam.", "ok"); }
+  catch(err){ authMsg(AUTH_ERR[err.code] || ("Gagal mengirim email reset: "+(err.message||err.code)), "err"); }
 });
 function renderHistory(){
   const list = state.activityLog||[];
@@ -1813,7 +2003,7 @@ function renderHistory(){
     const t = new Date(e.at);
     const timeStr = t.toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"});
     return `<div style="padding:9px 0;border-bottom:1px solid var(--line);font-size:13px">
-      <b>${esc(e.name||"Tanpa nama")}</b> ${esc(e.action)}${e.detail?` — <span style="color:var(--ink-soft)">${esc(e.detail)}</span>`:""}
+      <b>${esc(e.name||"Tanpa nama")}</b>${e.email && e.email!==e.name ? ` <span class="hist-em">(${esc(e.email)})</span>` : (e.email ? "" : ` <span class="hist-em">(sebelum login)</span>`)} ${esc(e.action)}${e.detail?` — <span style="color:var(--ink-soft)">${esc(e.detail)}</span>`:""}
       <div style="color:var(--muted);font-size:11px;margin-top:2px">${timeStr}</div>
     </div>`;
   }).join("") : `<p class="mg-empty">Belum ada riwayat perubahan.</p>`;
@@ -1822,7 +2012,9 @@ document.getElementById("history-btn").addEventListener("click", ()=>{ renderHis
 document.getElementById("hist-close").addEventListener("click", ()=>hide("ov-history"));
 
 /* ---------- mulai ---------- */
-(async function init(){
+let appStarted = false;
+async function startApp(){
+  if(appStarted) return; appStarted = true;
   renderLegend();
   if(!FIREBASE_READY){
     document.getElementById("filterbar").insertAdjacentHTML("afterend",
@@ -1834,7 +2026,23 @@ document.getElementById("hist-close").addEventListener("click", ()=>hide("ov-his
   buildYearSelect();
   renderFilters();
   render();
-  ensureIdentity();
+  updateAcctChip();
+  if(myUid && !myName && !safeLS.get("roadmap:askedName:"+myUid)) askDisplayName();
+}
+(function init(){
+  if(!FIREBASE_READY){ startApp(); return; } // mode pratinjau: tanpa login & tanpa cloud
+  const screen = document.getElementById("auth-screen");
+  auth.onAuthStateChanged(user=>{
+    if(user){
+      myUid = user.uid; myEmail = user.email || ""; myName = user.displayName || "";
+      screen.classList.remove("on");
+      startApp();
+    } else {
+      if(appStarted){ location.reload(); return; } // sesi berakhir saat aplikasi terbuka
+      screen.classList.add("on");
+      setTimeout(()=>document.getElementById("auth-email").focus(),60);
+    }
+  });
 })();
 </script>
 </body>
